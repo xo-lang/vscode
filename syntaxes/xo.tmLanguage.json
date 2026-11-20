@@ -131,6 +131,11 @@
       "contentName": "source.xo.embedded",
       "patterns": [
         { "comment": "${x:?}: the Debug text (decision 0296)", "match": ":\\?(?=\\s*\\})", "name": "storage.modifier.format.debug.xo" },
+        {
+          "comment": "${x:SPEC}: [[fill]align][+][0][width][.prec][type] (decision 0617 A)",
+          "match": "(:)((?:[^}]?[<>^])?\\+?0?[0-9]*(?:\\.[0-9]+)?[dxXobfegs]?)(?=\\})",
+          "captures": { "1": { "name": "punctuation.separator.format.xo" }, "2": { "name": "storage.modifier.format.spec.xo" } }
+        },
         { "include": "#braces" },
         { "include": "$self" }
       ]
@@ -330,6 +335,21 @@
         {
           "match": "\\b(old)\\s*(?=\\()",
           "captures": { "1": { "name": "support.function.builtin.old.xo" } }
+        },
+        {
+          "comment": "open enum E (decision 0649); open elsewhere is a name",
+          "match": "\\b(open)(?=\\s+enum\\b)",
+          "captures": { "1": { "name": "storage.modifier.open.xo" } }
+        },
+        {
+          "comment": "server name: T, a server field (decision 0719); a field may be named server",
+          "match": "^\\s*(?:pub\\s+)?(server)(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*:)",
+          "captures": { "1": { "name": "storage.modifier.server.xo" } }
+        },
+        {
+          "comment": "as c \"name\": a C export (decision 0574)",
+          "match": "(?<=\\bas)\\s+(c)(?=\\s*\")",
+          "captures": { "1": { "name": "keyword.other.xo" } }
         }
       ]
     },

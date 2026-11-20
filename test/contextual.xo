@@ -46,3 +46,35 @@ fn twice[fx: Effects](f: fn() -> () uses fx) -> () uses fx {
 //           ^^^^^^^ support.type.builtin.xo
   f()
 }
+
+// open enum (decision 0649); open elsewhere is a name
+pub open enum CborErr {
+//  ^^^^ storage.modifier.open.xo
+  Eof
+}
+fn opener() { fs.open(p) }
+//               ^^^^ - storage.modifier.open.xo
+
+// server fields (decision 0719); a field may be named server
+struct Model {
+  server key: Str = ""
+//^^^^^^ storage.modifier.server.xo
+  pub server token: Str = ""
+//    ^^^^^^ storage.modifier.server.xo
+  server: Int = 0
+//^^^^^^ - storage.modifier.server.xo
+}
+
+// as c "name": a C export (decision 0574)
+pub fn add(a: Int, b: Int) -> Int as c "add" { a + b }
+//                                   ^ keyword.other.xo
+
+// format specs (decision 0617 A)
+fn specs(n: Int, s: Str, x: Int) {
+  let a = "${n:<6}|${n:+08x}|${s::>5}|${(x >> 4) & 15:x}"
+//            ^ punctuation.separator.format.xo
+//             ^^ storage.modifier.format.spec.xo
+//                     ^^^^ storage.modifier.format.spec.xo
+//                               ^^^ storage.modifier.format.spec.xo
+//                                                    ^ storage.modifier.format.spec.xo
+}
