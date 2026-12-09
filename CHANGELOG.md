@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 (unreleased)
+## 0.1.4 (2026-12-08)
 
 - Grammar for Xo 0.60.0: the `Float16` and `BFloat16` types (half float literals color as numbers), `View`,
   `NumBuf`, `MutBytes` and `CallSite`, and the `Packed` bound; `caller` in a `uses` clause; a `use c` line's
