@@ -427,25 +427,25 @@
 >use c "zlib.h" link "z" as zlib uses none
 #^^^ source.xo keyword.other.use.xo
 #   ^ source.xo
-#    ^ source.xo string.unquoted.import-path.xo
+#    ^ source.xo keyword.other.use-c.xo
 #     ^ source.xo
 #      ^ source.xo string.quoted.double.xo punctuation.definition.string.begin.xo
 #       ^^^^^^ source.xo string.quoted.double.xo
 #             ^ source.xo string.quoted.double.xo punctuation.definition.string.end.xo
 #              ^ source.xo
-#               ^^^^ source.xo variable.other.xo
+#               ^^^^ source.xo keyword.other.use-clause.xo
 #                   ^ source.xo
 #                    ^ source.xo string.quoted.double.xo punctuation.definition.string.begin.xo
 #                     ^ source.xo string.quoted.double.xo
 #                      ^ source.xo string.quoted.double.xo punctuation.definition.string.end.xo
 #                       ^ source.xo
-#                        ^^ source.xo keyword.other.xo
+#                        ^^ source.xo keyword.other.as.xo
 #                          ^ source.xo
-#                           ^^^^ source.xo variable.other.xo
+#                           ^^^^ source.xo entity.name.namespace.xo
 #                               ^ source.xo
 #                                ^^^^ source.xo keyword.other.uses.xo
 #                                    ^ source.xo
-#                                     ^^^^ source.xo variable.parameter.effect.xo
+#                                     ^^^^ source.xo support.constant.effect.xo
 >
 >// ==== effects
 #^^ source.xo comment.line.double-slash.xo punctuation.definition.comment.xo

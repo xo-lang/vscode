@@ -1,0 +1,61 @@
+// SYNTAX TEST "source.xo" "Forms added in Xo 0.56 to 0.60 (spec/core.md 2.1, 4.5, 4.6, 6.6, 10.7)"
+
+// Float16 and BFloat16 (2.1, decisions 0755 and 0795): typed float literals
+let h: Float16 = 1.5
+//     ^^^^^^^ support.type.builtin.xo
+//               ^^^ constant.numeric.float.xo
+let b: BFloat16 = -0.25
+//     ^^^^^^^^ support.type.builtin.xo
+
+// View, NumBuf, MutBytes and the Packed bound (decisions 0754, 0771)
+fn sum[T: Packed](v: View[T], out: NumBuf[T], w: MutBytes) {}
+//        ^^^^^^ support.type.interface.xo
+//                   ^^^^ support.type.builtin.xo
+//                                 ^^^^^^ support.type.builtin.xo
+//                                               ^^^^^^^^ support.type.builtin.xo
+
+// uses caller and CallSite (6.6, decision 0800)
+fn warn(msg: Str) uses caller { log(CallSite.caller(), msg) }
+//                     ^^^^^^ support.constant.effect.xo
+//                                  ^^^^^^^^ support.type.builtin.xo
+
+// use c clauses (4.5, decision 0748): fails, in, nullable, on later lines
+use c "proc.h" link "proc.c"
+// <--- keyword.other.use.xo
+//  ^ keyword.other.use-c.xo
+//             ^^^^ keyword.other.use-clause.xo
+  fails "proc_open" "proc_kill" on negative errno
+//^^^^^ keyword.other.use-clause.xo
+//      ^^^^^^^^^^^ string.quoted.double.xo
+//                              ^^ keyword.other.use-clause.xo
+//                                 ^^^^^^^^ support.constant.fails.xo
+//                                          ^^^^^ support.constant.fails.xo
+  fails "proc_flags" on value 0xFFFFFFFF last_error
+//                      ^^^^^ support.constant.fails.xo
+//                            ^^^^^^^^^^ constant.numeric.hex.xo
+//                                       ^^^^^^^^^^ support.constant.fails.xo
+  in "sysctl" 1 5
+//^^ keyword.other.use-clause.xo
+  nullable "np_sum" 1
+//^^^^^^^^ keyword.other.use-clause.xo
+  uses ffi
+//^^^^ keyword.other.uses.xo
+//     ^^^ support.constant.effect.xo
+fn after() {}
+// <-- storage.type.function.xo
+
+// doc comment markers (4.6, decisions 0766, 0770, 0794)
+/// @shape x: [M, D]
+//  ^^^^^^ storage.type.annotation.xo
+/// @kernel_call: matmul
+//  ^^^^^^^^^^^^ storage.type.annotation.xo
+fn layer(x: Int) {}
+
+// deprecation markers (10.7, decision 0775)
+// xo:deprecated 0.57 use new_name
+// ^^^^^^^^^^^^^ keyword.other.directive.xo
+pub fn old_name() {}
+// xo:removed
+// ^^^^^^^^^^ keyword.other.directive.xo
+// a comment that mentions xo:deprecated later is prose
+//                         ^^^^^^^^^^^^^ - keyword.other.directive.xo

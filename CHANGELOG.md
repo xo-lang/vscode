@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4 (unreleased)
+
+- Grammar for Xo 0.60.0: the `Float16` and `BFloat16` types (half float literals color as numbers), `View`,
+  `NumBuf`, `MutBytes` and `CallSite`, and the `Packed` bound; `caller` in a `uses` clause; a `use c` line's
+  clauses (`link`, `fails "F"... on COND SOURCE`, `in "F"... N...`, `nullable "F"... N...`, `as`, `uses`), also
+  on the indented lines after it; the doc comment markers `@shape`, `@kernel_source`, `@kernel_new`,
+  `@kernel_call`, `@kernel_unchecked`, `@kernel_buf` and `@internal`; the `// xo:deprecated`, `// xo:removed`
+  and `// xo:allow` comment directives.
+- Grammar for Xo 0.55.0: `open enum`, server fields (a field named `server` stays a name), the `c` of
+  `as c "name"`, and interpolation format specs `${x:SPEC}`.
+
 ## 0.1.3 (2026-11-11)
 
 - The extension says which xo it uses: the Xo output channel names the binary, its version and where it was found

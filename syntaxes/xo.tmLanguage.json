@@ -5,6 +5,7 @@
   "fileTypes": ["xo"],
   "patterns": [
     { "include": "#comments" },
+    { "include": "#use-c" },
     { "include": "#use" },
     { "include": "#strings" },
     { "include": "#runes" },
@@ -26,14 +27,69 @@
           "name": "comment.line.documentation.xo",
           "begin": "///",
           "beginCaptures": { "0": { "name": "punctuation.definition.comment.xo" } },
-          "end": "$"
+          "end": "$",
+          "patterns": [
+            {
+              "comment": "doc comment markers: @internal (decision 0440), the GPU kernel markers (4.6, decisions 0766 and 0770), @shape (4.6, decision 0794)",
+              "name": "storage.type.annotation.xo",
+              "match": "@(?:internal|kernel_source|kernel_new|kernel_call|kernel_unchecked|kernel_buf|shape)\\b"
+            }
+          ]
         },
         {
           "name": "comment.line.double-slash.xo",
           "begin": "//",
           "beginCaptures": { "0": { "name": "punctuation.definition.comment.xo" } },
-          "end": "$"
+          "end": "$",
+          "patterns": [
+            {
+              "comment": "// xo:deprecated SINCE [use NAME | use = NAME | use inline] [: MESSAGE], // xo:deprecated module, // xo:removed (10.7, decision 0775); // xo:allow",
+              "match": "\\G\\s*(xo:(?:deprecated|removed|allow))\\b",
+              "captures": { "1": { "name": "keyword.other.directive.xo" } }
+            }
+          ]
         }
+      ]
+    },
+    "use-c": {
+      "comment": "use c \"h\" [link \"l\"]... [fails \"F\"... on COND SOURCE]... [in \"F\"... N...]... [nullable \"F\"... N...]... [as name] [uses ...], its clauses on the line or on indented lines after it (core 4.5)",
+      "begin": "^\\s*(use)\\s+(c)(?=\\s+\")",
+      "beginCaptures": {
+        "1": { "name": "keyword.other.use.xo" },
+        "2": { "name": "keyword.other.use-c.xo" }
+      },
+      "end": "^(?!\\s+(?:link|fails|in|nullable|as|uses)\\b)",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        {
+          "match": "\\b(as)\\s+([a-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.as.xo" },
+            "2": { "name": "entity.name.namespace.xo" }
+          }
+        },
+        {
+          "name": "keyword.other.uses.xo",
+          "match": "\\buses\\b"
+        },
+        {
+          "name": "keyword.other.use-clause.xo",
+          "match": "\\b(?:link|fails|on|in|nullable)\\b"
+        },
+        {
+          "name": "support.constant.effect.xo",
+          "match": "\\bnone\\b"
+        },
+        {
+          "comment": "a fails clause's condition and code source",
+          "name": "support.constant.fails.xo",
+          "match": "\\b(?:zero|negative|nonzero|value|errno|last_error|result)\\b"
+        },
+        { "include": "#effects" },
+        { "include": "#operators" },
+        { "include": "#punctuation" }
       ]
     },
     "use": {
@@ -267,7 +323,7 @@
     },
     "effects": {
       "name": "support.constant.effect.xo",
-      "match": "\\b(?:net(?:\\.(?:dial|listen))?|fs(?:\\.(?:read|write))?|clock|rand|env|proc|stdio|ffi|realtime)\\b"
+      "match": "\\b(?:net(?:\\.(?:dial|listen))?|fs(?:\\.(?:read|write))?|clock|rand|env|proc|stdio|ffi|realtime|caller)\\b"
     },
     "keywords": {
       "comment": "The 27 keywords of core 1.4 (scope is in contextual since decision 0497). editors/vscode/grammar_test.go checks this set against internal/token.",
@@ -386,11 +442,11 @@
         },
         {
           "name": "support.type.builtin.xo",
-          "match": "\\b(?:Bool|Int|Int8|Int16|Int32|Int64|UInt8|UInt16|UInt32|UInt64|Float|Float32|Rune|Str|Bytes|Duration|Time|List|Map|Set|Buf|Chan|Mutex|Atomic|Secret|Option|Result|Never|StrBuilder|BytesBuilder|Task|Scope|Effects)\\b"
+          "match": "\\b(?:Bool|Int|Int8|Int16|Int32|Int64|UInt8|UInt16|UInt32|UInt64|Float|Float32|Float16|BFloat16|Rune|Str|Bytes|Duration|Time|List|Map|Set|Buf|Chan|Mutex|Atomic|Secret|Option|Result|Never|StrBuilder|BytesBuilder|Task|Scope|Effects|View|NumBuf|MutBytes|CallSite)\\b"
         },
         {
           "name": "support.type.interface.xo",
-          "match": "\\b(?:Display|Error|Debug|Eq|Hash|Ord|Json|OpenApi|Proto|SqlRow|Os|Net|Fs|Clock|Rand|Env|Proc|Stdio)\\b"
+          "match": "\\b(?:Display|Error|Debug|Eq|Hash|Ord|Json|OpenApi|Proto|SqlRow|Os|Net|Fs|Clock|Rand|Env|Proc|Stdio|Packed)\\b"
         }
       ]
     },
